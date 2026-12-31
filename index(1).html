@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#130713">
+<title>Pentru Jasmine ❤️</title>
+<style>
+:root{--pink:#ff4f9a;--hot:#ff2f83;--soft:#ffc0dc;--cream:#fff1f7}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif;background:#130713;color:var(--cream);overflow-x:hidden}
+body{min-height:100svh;background:radial-gradient(ellipse at 50% 80%,#57163e 0%,#260d27 42%,#100711 100%);display:grid;place-items:center}
+#stars,.petals,.hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;background:#ffd7e9;border-radius:50%;opacity:.7;animation:twinkle 2.5s infinite alternate}
+@keyframes twinkle{to{opacity:.12;transform:scale(.45)}}
+.wrap{position:relative;z-index:2;width:min(92vw,720px);padding:34px 20px 48px;text-align:center}
+.eyebrow{letter-spacing:.32em;text-transform:uppercase;color:#ff9bc6;font:11px Arial,sans-serif;opacity:.9}
+h1{font-weight:400;font-size:clamp(38px,9vw,76px);line-height:1.05;margin:22px 0 12px;color:#fff0f7;text-shadow:0 0 28px #ff4f9a66}
+h1 span{font-style:italic;color:#ff83b8}
+.intro{font-size:clamp(16px,3.7vw,20px);color:#f6c9dc;line-height:1.7;max-width:520px;margin:0 auto 28px}
+.open-btn{border:1px solid #ff8fbe;background:linear-gradient(135deg,#ff5da2,#d92878);color:white;border-radius:999px;padding:16px 30px;font:600 14px Arial,sans-serif;letter-spacing:.08em;cursor:pointer;box-shadow:0 0 28px #ff3b9366,0 8px 30px #0006;transition:.25s}
+.open-btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 42px #ff3b93aa}
+.hint{font:11px Arial,sans-serif;color:#dba5bf;margin-top:16px;letter-spacing:.08em}
+#surprise{display:none;animation:rise 1.2s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.flower-stage{height:245px;position:relative;margin:4px auto 12px;width:min(100%,380px)}
+.glow{position:absolute;width:190px;height:190px;border-radius:50%;background:#ff4f9a22;filter:blur(24px);left:50%;top:30px;transform:translateX(-50%);animation:pulse 3s infinite}
+@keyframes pulse{50%{transform:translateX(-50%) scale(1.25);opacity:.55}}
+.flower{position:absolute;left:50%;bottom:18px;width:150px;height:205px;transform:translateX(-50%) scale(.1);transform-origin:bottom;opacity:0}
+.started .flower{animation:grow 2.2s cubic-bezier(.2,.8,.2,1) .2s forwards}
+@keyframes grow{0%{transform:translateX(-50%) scale(.08);opacity:0}70%{transform:translateX(-50%) scale(1.08);opacity:1}100%{transform:translateX(-50%) scale(1);opacity:1}}
+.stem{position:absolute;bottom:0;left:73px;width:5px;height:125px;background:linear-gradient(#8ce3a4,#287e54);border-radius:9px;transform:rotate(5deg);transform-origin:bottom}
+.leaf{position:absolute;width:42px;height:22px;background:linear-gradient(135deg,#9de6a7,#31895b);border-radius:100% 0 100% 0;bottom:55px;left:35px;transform:rotate(20deg)}
+.leaf.two{left:75px;bottom:82px;transform:scaleX(-1) rotate(18deg)}
+.bloom{position:absolute;left:50%;top:12px;width:110px;height:110px;transform:translateX(-50%)}
+.petal{position:absolute;left:39px;top:0;width:32px;height:59px;border-radius:55% 55% 45% 45%;background:radial-gradient(ellipse at 50% 75%,#ffb5d3 0%,#ff5d9f 55%,#d92372 100%);transform-origin:50% 55px;box-shadow:inset 0 0 9px #fff6}
+.petal:nth-child(1){transform:rotate(0deg)}.petal:nth-child(2){transform:rotate(45deg)}.petal:nth-child(3){transform:rotate(90deg)}.petal:nth-child(4){transform:rotate(135deg)}.petal:nth-child(5){transform:rotate(180deg)}.petal:nth-child(6){transform:rotate(225deg)}.petal:nth-child(7){transform:rotate(270deg)}.petal:nth-child(8){transform:rotate(315deg)}
+.center{position:absolute;left:46px;top:43px;width:19px;height:19px;border-radius:50%;background:radial-gradient(circle,#fff3b5,#ffc45c 60%,#e58b35);box-shadow:0 0 18px #ffd06e}
+.message{max-width:590px;margin:0 auto;padding:0 8px;opacity:0;transform:translateY(14px);transition:opacity 1.2s,transform 1.2s}
+.started .message{opacity:1;transform:none;transition-delay:1.5s}
+.message h2{font-size:clamp(28px,6vw,43px);font-weight:400;color:#ff9bc6;margin:12px 0 20px;font-style:italic}
+.message p{font-size:clamp(16px,3.5vw,19px);line-height:1.9;color:#ffe5ef;margin:0 auto 14px}
+.signature{font-size:clamp(30px,7vw,48px);font-style:italic;color:#ff6eaa;margin-top:24px;text-shadow:0 0 22px #ff4f9a77}
+.music{margin-top:24px;border:1px solid #a94b79;background:#ffffff0b;color:#ffd8e8;padding:10px 17px;border-radius:30px;font:12px Arial,sans-serif;cursor:pointer}
+.floating{position:absolute;bottom:-40px;font-size:20px;animation:floatUp linear forwards;opacity:0}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+#start{transition:opacity .7s,transform .7s}
+#start.hide{opacity:0;transform:scale(.96);pointer-events:none;position:absolute}
+@media(max-width:480px){.wrap{padding-top:24px}.flower-stage{height:220px}.flower{transform-origin:bottom}.hint{line-height:1.6}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="stars"></div><div class="petals" id="petals"></div><div class="hearts" id="hearts"></div>
+<main class="wrap">
+  <section id="start">
+    <div class="eyebrow">un mic secret pentru tine</div>
+    <h1>Hei, <span>Jasmine</span>…</h1>
+    <p class="intro">Am pregătit ceva pentru tine.<br>Înainte să înceapă noul an, am o mică surpriză…</p>
+    <button class="open-btn" id="open">DESCHIDE SURPRIZA ✨</button>
+    <div class="hint">apasă aici când ești gata</div>
+  </section>
+  <section id="surprise">
+    <div class="eyebrow">pentru cea mai specială persoană</div>
+    <div class="flower-stage">
+      <div class="glow"></div>
+      <div class="flower">
+        <div class="stem"></div><div class="leaf"></div><div class="leaf two"></div>
+        <div class="bloom">
+          <i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i>
+          <i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="petal"></i><i class="center"></i>
+        </div>
+      </div>
+    </div>
+    <div class="message">
+      <h2>La mulți ani, iubirea mea!</h2>
+      <p>Dacă aș putea să-mi pun o singură dorință pentru 2027, aceea ar fi să te am mereu lângă mine.</p>
+      <p>Să râdem împreună, să trecem peste orice obstacol și să adunăm cât mai multe amintiri frumoase.</p>
+      <p>Nu știu ce ne rezervă noul an, dar știu că vreau să-l trăiesc alături de tine. Ești una dintre cele mai frumoase părți din viața mea și sper ca anul acesta să-ți aducă toată fericirea pe care o meriți.</p>
+      <div class="signature">Te iubesc, Jasmine!</div>
+      <button class="music" id="music">♫ Pornește melodia</button>
+    </div>
+  </section>
+</main>
+<script>
+const stars=document.getElementById('stars');
+for(let i=0;i<85;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*3+'s';s.style.animationDuration=(1.5+Math.random()*3)+'s';stars.appendChild(s)}
+function floatThing(symbol,container,delay){const el=document.createElement('span');el.className='floating';el.textContent=symbol;el.style.left=Math.random()*100+'%';el.style.animationDuration=(5+Math.random()*5)+'s';el.style.fontSize=(14+Math.random()*20)+'px';container.appendChild(el);setTimeout(()=>el.remove(),10500)}
+let shower;
+document.getElementById('open').addEventListener('click',()=>{
+ document.getElementById('start').classList.add('hide');
+ setTimeout(()=>{document.getElementById('start').style.display='none';document.getElementById('surprise').style.display='block';document.body.classList.add('started');document.getElementById('surprise').classList.add('started');},650);
+ shower=setInterval(()=>{floatThing('♥',document.getElementById('hearts'));if(Math.random()>.35)floatThing('✦',document.getElementById('petals'));},260);
+});
+let audioCtx,oscillators=[],musicOn=false,loop;
+function playMusic(){
+ const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+ audioCtx=audioCtx||new Ctx();audioCtx.resume();
+ const notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5];
+ let n=0;
+ function note(){if(!musicOn)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=notes[n%notes.length];g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.045,audioCtx.currentTime+.08);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.65);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.7);n++}
+ note();loop=setInterval(note,520);
+}
+document.getElementById('music').addEventListener('click',()=>{
+ musicOn=!musicOn;
+ if(musicOn){playMusic();document.getElementById('music').textContent='♫ Oprește melodia'}
+ else{clearInterval(loop);document.getElementById('music').textContent='♫ Pornește melodia'}
+});
+</script>
+</body>
+</html>
